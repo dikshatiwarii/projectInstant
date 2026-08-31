@@ -33,7 +33,6 @@ const customerSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-customerSchema.index({ email: 1 });
 customerSchema.index({ name: 'text', email: 'text' });
 customerSchema.index({ createdAt: -1 });
 customerSchema.index({ totalSpent: -1 });

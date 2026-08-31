@@ -73,7 +73,6 @@ bookingSchema.index({ mechanic: 1 });
 bookingSchema.index({ scheduledAt: -1 });
 bookingSchema.index({ createdAt: -1 });
 bookingSchema.index({ category: 1 });
-bookingSchema.index({ bookingId: 1 });
 
 // Text search
 bookingSchema.index({ 'vehicle.plate': 'text', service: 'text', address: 'text' });
