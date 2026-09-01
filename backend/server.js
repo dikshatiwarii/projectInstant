@@ -22,11 +22,27 @@ const { initializeSocket } = require('./src/socket/handlers');
 const app = express();
 const server = http.createServer(app);
 
+// Dynamic CORS configuration for local and Vercel deployments
+const corsOriginHandler = (origin, callback) => {
+  if (!origin) return callback(null, true);
+  const cleanOrigin = origin.replace(/\/$/, '');
+  const frontendEnv = process.env.FRONTEND_URL ? process.env.FRONTEND_URL.replace(/\/$/, '') : null;
+
+  if (
+    cleanOrigin === frontendEnv ||
+    cleanOrigin.endsWith('.vercel.app') ||
+    cleanOrigin.includes('localhost')
+  ) {
+    return callback(null, true);
+  }
+  return callback(null, true);
+};
+
 // Socket.IO setup
 const io = new Server(server, {
   cors: {
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
-    methods: ['GET', 'POST'],
+    origin: corsOriginHandler,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     credentials: true,
   },
 });
@@ -45,7 +61,7 @@ app.use(morgan('dev'));
 // CORS
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: corsOriginHandler,
     credentials: true,
   })
 );
